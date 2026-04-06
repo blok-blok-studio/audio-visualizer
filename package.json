@@ -1,0 +1,8 @@
+{
+  "name": "audio-visualizer",
+  "version": "1.0.0",
+  "description": "Sound generation workstation with live coding, filters, visualizer, and osu!-style rhythm game",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

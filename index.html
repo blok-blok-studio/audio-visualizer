@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Lab — Generate, Filter, Visualize, Play</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Sound Lab</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="studio">Studio</button>
+      <button class="tab-btn" data-tab="game">osu! Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ STUDIO TAB ============ -->
+    <section id="studio" class="tab-content active">
+      <div class="studio-layout">
+        <!-- CODE EDITOR -->
+        <div class="panel code-panel">
+          <div class="panel-header">
+            <h2>Code Editor</h2>
+            <div class="code-actions">
+              <button id="run-code">&#9654; Run</button>
+              <button id="stop-code">&#9632; Stop</button>
+            </div>
+          </div>
+          <textarea id="code-editor" spellcheck="false">// Write sound code here!
+// Available: ctx (AudioContext), master (GainNode), destination
+// Example: create a synth pad
+
+const osc1 = ctx.createOscillator();
+const osc2 = ctx.createOscillator();
+const gain = ctx.createGain();
+
+osc1.type = 'sawtooth';
+osc1.frequency.value = 220;
+
+osc2.type = 'sine';
+osc2.frequency.value = 221; // slight detune for warmth
+
+gain.gain.value = 0.3;
+
+osc1.connect(gain);
+osc2.connect(gain);
+gain.connect(master);
+
+osc1.start();
+osc2.start();
+
+// Try changing frequencies, types, or adding more oscillators!
+</textarea>
+          <div id="code-output"></div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="panel controls-panel">
+          <h2>Filters &amp; Levels</h2>
+
+          <!-- Master Volume -->
+          <div class="control-group">
+            <h3>Master Volume</h3>
+            <div class="slider-row">
+              <input type="range" id="master-volume" min="0" max="1" step="0.01" value="0.5" />
+              <span class="slider-val" id="master-volume-val">0.50</span>
+            </div>
+          </div>
+
+          <!-- Filter Section -->
+          <div class="control-group">
+            <h3>Filter</h3>
+            <label>Type
+              <select id="filter-type">
+                <option value="lowpass">Lowpass</option>
+                <option value="highpass">Highpass</option>
+                <option value="bandpass">Bandpass</option>
+                <option value="notch">Notch</option>
+                <option value="allpass">Allpass</option>
+                <option value="peaking">Peaking</option>
+                <option value="lowshelf">Low Shelf</option>
+                <option value="highshelf">High Shelf</option>
+              </select>
+            </label>
+            <div class="slider-row">
+              <label>Frequency</label>
+              <input type="range" id="filter-freq" min="20" max="20000" step="1" value="2000" />
+              <span class="slider-val" id="filter-freq-val">2000 Hz</span>
+            </div>
+            <div class="slider-row">
+              <label>Q (Resonance)</label>
+              <input type="range" id="filter-q" min="0.1" max="30" step="0.1" value="1" />
+              <span class="slider-val" id="filter-q-val">1.0</span>
+            </div>
+            <div class="slider-row">
+              <label>Gain</label>
+              <input type="range" id="filter-gain" min="-40" max="40" step="1" value="0" />
+              <span class="slider-val" id="filter-gain-val">0 dB</span>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="filter-enabled" /> Enable Filter
+            </label>
+          </div>
+
+          <!-- Distortion -->
+          <div class="control-group">
+            <h3>Distortion</h3>
+            <div class="slider-row">
+              <label>Amount</label>
+              <input type="range" id="distortion-amount" min="0" max="100" step="1" value="0" />
+              <span class="slider-val" id="distortion-amount-val">0</span>
+            </div>
+            <label>Oversample
+              <select id="distortion-oversample">
+                <option value="none">None</option>
+                <option value="2x">2x</option>
+                <option value="4x">4x</option>
+              </select>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="distortion-enabled" /> Enable Distortion
+            </label>
+          </div>
+
+          <!-- Delay -->
+          <div class="control-group">
+            <h3>Delay</h3>
+            <div class="slider-row">
+              <label>Time</label>
+              <input type="range" id="delay-time" min="0" max="1" step="0.01" value="0.3" />
+              <span class="slider-val" id="delay-time-val">0.30s</span>
+            </div>
+            <div class="slider-row">
+              <label>Feedback</label>
+              <input type="range" id="delay-feedback" min="0" max="0.95" step="0.01" value="0.4" />
+              <span class="slider-val" id="delay-feedback-val">0.40</span>
+            </div>
+            <div class="slider-row">
+              <label>Mix</label>
+              <input type="range" id="delay-mix" min="0" max="1" step="0.01" value="0.3" />
+              <span class="slider-val" id="delay-mix-val">0.30</span>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="delay-enabled" /> Enable Delay
+            </label>
+          </div>
+
+          <!-- Reverb -->
+          <div class="control-group">
+            <h3>Reverb</h3>
+            <div class="slider-row">
+              <label>Duration</label>
+              <input type="range" id="reverb-duration" min="0.1" max="5" step="0.1" value="1.5" />
+              <span class="slider-val" id="reverb-duration-val">1.5s</span>
+            </div>
+            <div class="slider-row">
+              <label>Decay</label>
+              <input type="range" id="reverb-decay" min="0.1" max="10" step="0.1" value="2" />
+              <span class="slider-val" id="reverb-decay-val">2.0</span>
+            </div>
+            <div class="slider-row">
+              <label>Mix</label>
+              <input type="range" id="reverb-mix" min="0" max="1" step="0.01" value="0.3" />
+              <span class="slider-val" id="reverb-mix-val">0.30</span>
+            </div>
+            <label class="toggle-label">
+              <input type="checkbox" id="reverb-enabled" /> Enable Reverb
+            </label>
+          </div>
+
+          <!-- Presets -->
+          <div class="control-group">
+            <h3>Presets</h3>
+            <div class="preset-buttons">
+              <button class="preset-btn" data-preset="clean">Clean</button>
+              <button class="preset-btn" data-preset="ambient">Ambient</button>
+              <button class="preset-btn" data-preset="distorted">Distorted</button>
+              <button class="preset-btn" data-preset="space">Space Echo</button>
+              <button class="preset-btn" data-preset="telephone">Telephone</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUALIZER -->
+        <div class="panel visualizer-panel">
+          <h2>Visualizer</h2>
+          <div class="viz-select">
+            <button class="viz-btn active" data-viz="waveform">Waveform</button>
+            <button class="viz-btn" data-viz="frequency">Frequency</button>
+            <button class="viz-btn" data-viz="circular">Circular</button>
+          </div>
+          <canvas id="visualizer"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OSU GAME TAB ============ -->
+    <section id="game" class="tab-content">
+      <div class="game-layout">
+        <div class="game-hud">
+          <div class="hud-item">Score: <span id="score">0</span></div>
+          <div class="hud-item">Combo: <span id="combo">0</span>x</div>
+          <div class="hud-item">Accuracy: <span id="accuracy">100.0</span>%</div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div class="game-controls">
+          <button id="start-game">Start Game</button>
+          <label>BPM
+            <input type="number" id="bpm" value="120" min="60" max="300" />
+          </label>
+          <label>Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/audio-engine.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/code-editor.js"></script>
+  <script src="js/osu-game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
