@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a12;
+  --fg: #c0c0ff;
+  --primary: #c0c0ff;
+  --secondary: #8080cc;
+  --accent: #4040aa;
+  --glow: #6060dd;
+  --surface: #12121e;
+  --surface-light: #1a1a2e;
+  --muted: #555580;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-muted: var(--muted);
+  --font-pixel: "Press Start 2P", monospace;
+  --font-mono: "Share Tech Mono", monospace;
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Syne", sans-serif;
+  --font-vt: "VT323", monospace;
+  --font-silk: "Silkscreen", monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Share Tech Mono", monospace;
+  overflow: hidden;
+}
+
+/* Chrome text effect */
+.chrome-text {
+  background: linear-gradient(
+    180deg,
+    #e0e0ff 0%,
+    #c0c0ff 20%,
+    #8080cc 50%,
+    #4040aa 80%,
+    #2a2a88 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 100% { transform: translate(0); filter: none; }
+  20% { transform: translate(-2px, 0); filter: hue-rotate(90deg); }
+  40% { transform: translate(2px, 0); filter: hue-rotate(-90deg); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); filter: hue-rotate(45deg); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.15s ease-in-out;
+}
+
+/* Pixel cursor */
+* {
+  cursor: default;
+}
+
+a, button, [role="button"], input, select, textarea {
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 0;
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Typewriter cursor */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink-cursor::after {
+  content: "█";
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+/* Star field particles */
+@keyframes drift-up {
+  0% { transform: translateY(0); opacity: 0.6; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* CRT glow on containers */
+.crt-glow {
+  box-shadow: 0 0 15px rgba(96, 96, 221, 0.15), inset 0 0 15px rgba(96, 96, 221, 0.05);
+}
+
+/* Letter spacing utility */
+.tracking-y2k {
+  letter-spacing: 0.15em;
+}
+
+.tracking-y2k-wide {
+  letter-spacing: 0.3em;
+}
